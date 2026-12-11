@@ -1,0 +1,1037 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Talent Discovery - Pratibha Khoj</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/" class="brand">
+      <div class="brand-icon">🏹</div>
+      <div class="brand-text">
+        <h1>Pratibha Khoj <span class="tag">Talent Discovery</span></h1>
+        <div class="brand-sub">Rural Sports Talent Scout & Selection Engine</div>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/">🏠 Home</a></li>
+      <li><a href="/upload.html">📤 Teacher Upload</a></li>
+      <li><a href="/discover.html" class="active">🔍 Talent Discovery</a></li>
+      <li><a href="/principal.html">🏫 Principal Desk</a></li>
+      <li><a href="/organiser.html">🎯 State Organiser</a></li>
+    </ul>
+    <div id="navUser" class="nav-user"></div>
+  </nav>
+
+  <main class="container">
+    <div class="page-header">
+      <div class="page-title">
+        <h2>Rural Sports Talent Radar</h2>
+        <p>Filter athletes by sport, age band, gender, and district. Sorted by score (highest first).</p>
+      </div>
+      <div style="display: flex; gap: 0.5rem;">
+        <button id="viewGridBtn" class="btn btn-outline btn-sm active" onclick="switchView('grid')">📱 Grid View</button>
+        <button id="viewTableBtn" class="btn btn-outline btn-sm" onclick="switchView('table')">📋 Table View</button>
+        <a href="/upload.html" class="btn btn-primary btn-sm">+ Upload Athlete</a>
+      </div>
+    </div>
+
+    <!-- Filter Bar (Chitranshi's Filter Controls) -->
+    <div class="filter-bar">
+      <div class="form-group" style="margin: 0;">
+        <label for="filterSport">Sport</label>
+        <select id="filterSport" class="form-control">
+          <option value="all">All Sports</option>
+          <option value="100m Sprint">100m Sprint</option>
+          <option value="Long Jump">Long Jump</option>
+          <option value="High Jump">High Jump</option>
+          <option value="Football Dribble">Football Dribble</option>
+          <option value="Kabaddi Agility">Kabaddi Agility</option>
+          <option value="Kho-Kho Speed">Kho-Kho Speed</option>
+          <option value="Archery Accuracy">Archery Accuracy</option>
+          <option value="Shot Put">Shot Put</option>
+        </select>
+      </div>
+
+      <div class="form-group" style="margin: 0;">
+        <label for="filterAge">Age Band</label>
+        <select id="filterAge" class="form-control">
+          <option value="all">All Age Groups</option>
+          <option value="under-14">Under-14 (&lt;14 yrs)</option>
+          <option value="14-16">14 - 16 Years</option>
+          <option value="16-19">16 - 19 Years</option>
+        </select>
+      </div>
+
+      <div class="form-group" style="margin: 0;">
+        <label for="filterGender">Gender</label>
+        <select id="filterGender" class="form-control">
+          <option value="all">All Genders</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+        </select>
+      </div>
+
+      <div class="form-group" style="margin: 0;">
+        <label for="filterDistrict">District</label>
+        <select id="filterDistrict" class="form-control">
+          <option value="all">All Districts</option>
+          <option value="Jabalpur">Jabalpur</option>
+          <option value="Chhindwara">Chhindwara</option>
+          <option value="Hoshangabad">Hoshangabad</option>
+        </select>
+      </div>
+
+      <div class="form-group" style="margin: 0;">
+        <label for="filterSort">Sort Order</label>
+        <select id="filterSort" class="form-control">
+          <option value="score_desc">Score (Highest First)</option>
+          <option value="score_asc">Score (Lowest First)</option>
+          <option value="recent">Recently Uploaded</option>
+        </select>
+      </div>
+
+      <div class="form-group" style="margin: 0;">
+        <label for="filterSearch">Search Athlete / School</label>
+        <input type="text" id="filterSearch" class="form-control" placeholder="Search by name...">
+      </div>
+    </div>
+
+    <!-- Results Status Bar -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+      <div id="resultsCount" style="font-size: 0.9rem; font-weight: 700; color: var(--text-muted);">
+        Loading athlete talents...
+      </div>
+    </div>
+
+    <!-- Grid View Container -->
+    <div id="athletesGrid" class="grid-3"></div>
+
+    <!-- Table View Container -->
+    <div id="athletesTableCard" class="card" style="display: none; padding: 0;">
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Athlete Name</th>
+              <th>Sport</th>
+              <th>Score</th>
+              <th>Age & Gender</th>
+              <th>Height / Weight</th>
+              <th>School & District</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="athletesTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- Video Playback & Athlete Telemetry Modal -->
+  <div id="videoModal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle">Athlete Performance Video</h3>
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="video-container">
+          <video id="modalVideoPlayer" controls autoplay></video>
+          <div id="fallbackAnimation" class="simulated-video-screen" style="display: none;">
+            <div style="font-size: 3rem; margin-bottom: 0.5rem;">🏃💨</div>
+            <h4 id="simSportTitle" style="font-size: 1.2rem; font-weight: 800;">100m Sprint Performance</h4>
+            <div id="simScoreBadge" style="background: var(--accent-saffron); padding: 4px 12px; border-radius: 20px; margin: 0.5rem 0; font-weight: 800;">
+              Score: 11.2s
+            </div>
+            <p style="font-size: 0.8rem; color: #94a3b8;">Trial Recorded on Grass Track &bull; Teacher Verified</p>
+          </div>
+        </div>
+
+        <div id="modalDetails"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Pratibha Khoj &bull; Smart India Hackathon 2026 &bull; Rural Sports Talent Discovery Platform</p>
+  </footer>
+
+  <script src="/js/app.js"></script>
+  <script>
+    let currentStudents = [];
+    let currentView = 'grid';
+
+    function switchView(view) {
+      currentView = view;
+      document.getElementById('viewGridBtn').className = `btn btn-outline btn-sm ${view === 'grid' ? 'active' : ''}`;
+      document.getElementById('viewTableBtn').className = `btn btn-outline btn-sm ${view === 'table' ? 'active' : ''}`;
+      
+      if (view === 'grid') {
+        document.getElementById('athletesGrid').style.display = 'grid';
+        document.getElementById('athletesTableCard').style.display = 'none';
+      } else {
+        document.getElementById('athletesGrid').style.display = 'none';
+        document.getElementById('athletesTableCard').style.display = 'block';
+      }
+      render();
+    }
+
+    async function loadStudents() {
+      const sport = document.getElementById('filterSport').value;
+      const age_band = document.getElementById('filterAge').value;
+      const gender = document.getElementById('filterGender').value;
+      const district = document.getElementById('filterDistrict').value;
+      const sort = document.getElementById('filterSort').value;
+      const search = document.getElementById('filterSearch').value;
+
+      const params = new URLSearchParams({
+        sport, age_band, gender, district, sort, search
+      });
+
+      try {
+        const res = await fetch(`/api/students?${params.toString()}`);
+        const data = await res.json();
+        currentStudents = data.students || [];
+        document.getElementById('resultsCount').textContent = `Showing ${currentStudents.length} athlete records`;
+        render();
+      } catch (err) {
+        App.toast('Error loading athletes: ' + err.message, 'error');
+      }
+    }
+
+    function render() {
+      const grid = document.getElementById('athletesGrid');
+      const tableBody = document.getElementById('athletesTableBody');
+
+      if (currentStudents.length === 0) {
+        grid.innerHTML = `<div class="card" style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 3rem;">No athletes found matching current filter criteria.</div>`;
+        tableBody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding: 2rem; color: var(--text-muted);">No athletes found.</td></tr>`;
+        return;
+      }
+
+      // Render Grid
+      grid.innerHTML = currentStudents.map((a, idx) => `
+        <div class="athlete-card">
+          <div class="athlete-thumb">
+            <span class="sport-tag">${a.sport}</span>
+            <span class="rank-pill">#${idx + 1}</span>
+            <div class="play-overlay" onclick="openVideoModal(${idx})">▶</div>
+          </div>
+          <div class="athlete-body">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+              <div>
+                <div class="athlete-name">${a.student_name}</div>
+                <div class="athlete-school">🏫 ${a.school_name} (${a.district})</div>
+              </div>
+            </div>
+
+            <div class="score-highlight">
+              <span>⚡ ${a.score_label || (a.score + ' pts')}</span>
+              <span class="label">Stage 1 Score</span>
+            </div>
+
+            <div class="athlete-specs">
+              <div><strong>Age:</strong> ${a.age} yrs (${a.gender})</div>
+              <div><strong>Height:</strong> ${a.height_cm ? a.height_cm + ' cm' : 'N/A'}</div>
+              <div><strong>Weight:</strong> ${a.weight_kg ? a.weight_kg + ' kg' : 'N/A'}</div>
+              <div><strong>Recorded:</strong> ${App.formatDate(a.date_recorded)}</div>
+            </div>
+
+            <div class="athlete-footer">
+              <div>${App.renderBadge(a.verification_badge)}</div>
+              <button class="btn btn-outline btn-sm" onclick="openVideoModal(${idx})">Inspect Video →</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      // Render Table
+      tableBody.innerHTML = currentStudents.map((a, idx) => `
+        <tr>
+          <td><strong>#${idx + 1}</strong></td>
+          <td><strong>${a.student_name}</strong></td>
+          <td><span class="badge" style="background:#e0f2fe; color:#0369a1;">${a.sport}</span></td>
+          <td><strong style="color: var(--accent-green); font-size: 1rem;">${a.score_label || a.score}</strong></td>
+          <td>${a.age} yrs &bull; ${a.gender}</td>
+          <td>${a.height_cm}cm / ${a.weight_kg}kg</td>
+          <td>${a.school_name}<br><small style="color:var(--text-muted);">${a.district}</small></td>
+          <td>${App.renderBadge(a.verification_badge)}</td>
+          <td>
+            <button class="btn btn-primary btn-sm" onclick="openVideoModal(${idx})">Play Video</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function openVideoModal(index) {
+      const a = currentStudents[index];
+      if (!a) return;
+
+      document.getElementById('modalTitle').textContent = `${a.student_name} - ${a.sport}`;
+      const videoPlayer = document.getElementById('modalVideoPlayer');
+      const fallback = document.getElementById('fallbackAnimation');
+
+      // Try video file or fallback simulation
+      videoPlayer.src = `/uploads/${a.video_filename}`;
+      videoPlayer.onerror = function() {
+        videoPlayer.style.display = 'none';
+        fallback.style.display = 'flex';
+        document.getElementById('simSportTitle').textContent = `${a.student_name} &bull; ${a.sport}`;
+        document.getElementById('simScoreBadge').textContent = `Score: ${a.score_label || a.score}`;
+      };
+      videoPlayer.oncanplay = function() {
+        videoPlayer.style.display = 'block';
+        fallback.style.display = 'none';
+      };
+
+      document.getElementById('modalDetails').innerHTML = `
+        <div class="grid-2" style="margin-top: 1rem; font-size: 0.88rem;">
+          <div class="card" style="margin: 0; padding: 1rem; background: #f8fafc;">
+            <h4 style="color: var(--primary); margin-bottom: 0.5rem;">📊 Performance & Biometrics</h4>
+            <p><strong>Recorded Score:</strong> <span style="color: var(--accent-saffron); font-weight: bold;">${a.score_label || a.score}</span></p>
+            <p><strong>Sport:</strong> ${a.sport}</p>
+            <p><strong>Age & Gender:</strong> ${a.age} Years &bull; ${a.gender}</p>
+            <p><strong>Height / Weight:</strong> ${a.height_cm} cm / ${a.weight_kg} kg</p>
+          </div>
+          <div class="card" style="margin: 0; padding: 1rem; background: #f8fafc;">
+            <h4 style="color: var(--primary); margin-bottom: 0.5rem;">🏫 School & Teacher Validation</h4>
+            <p><strong>School:</strong> ${a.school_name}</p>
+            <p><strong>District:</strong> ${a.district}, ${a.state || 'Madhya Pradesh'}</p>
+            <p><strong>Submitted By:</strong> ${a.teacher_name || 'School PE Teacher'}</p>
+            <p><strong>Verification:</strong> ${App.renderBadge(a.verification_badge)}</p>
+            <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.25rem;"><em>Note: ${a.review_notes || 'Verified manually - automated in Stage 2'}</em></p>
+          </div>
+        </div>
+        <div style="margin-top: 1rem; display: flex; gap: 0.5rem; justify-content: flex-end;">
+          <button class="btn btn-success" onclick="App.toast('Shortlisted ${a.student_name} for Stage 2 state trials!', 'success'); closeModal();">⭐ Shortlist for State Trials</button>
+        </div>
+      `;
+
+      document.getElementById('videoModal').classList.add('active');
+    }
+
+    function closeModal() {
+      const videoPlayer = document.getElementById('modalVideoPlayer');
+      videoPlayer.pause();
+      document.getElementById('videoModal').classList.remove('active');
+    }
+
+    // Filter Listeners
+    ['filterSport', 'filterAge', 'filterGender', 'filterDistrict', 'filterSort'].forEach(id => {
+      document.getElementById(id).addEventListener('change', loadStudents);
+    });
+
+    let searchTimeout;
+    document.getElementById('filterSearch').addEventListener('input', () => {
+      clearTimeout(searchTimeout);
+      searchTimeout = setTimeout(loadStudents, 300);
+    });
+
+    document.addEventListener('DOMContentLoaded', loadStudents);
+  </script>
+</body>
+</html>

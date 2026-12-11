@@ -1,0 +1,25 @@
+{
+  "name": "pratibha-khoj",
+  "version": "1.0.0",
+  "description": "Rural Sports Talent Discovery Platform - Smart India Hackathon 2026 Prototype",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node seed.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "sih2026",
+    "rural-sports",
+    "talent-discovery",
+    "prototype"
+  ],
+  "author": "Pratibha Khoj Team",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "multer": "^1.4.5-lts.1",
+    "sqlite3": "^5.1.7"
+  }
+}

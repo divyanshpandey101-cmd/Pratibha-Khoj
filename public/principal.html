@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Principal Desk - Pratibha Khoj</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/" class="brand">
+      <div class="brand-icon">🏹</div>
+      <div class="brand-text">
+        <h1>Pratibha Khoj <span class="tag">Principal Desk</span></h1>
+        <div class="brand-sub">School Administration, Teacher Approvals & Verification</div>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/">🏠 Home</a></li>
+      <li><a href="/upload.html">📤 Teacher Upload</a></li>
+      <li><a href="/discover.html">🔍 Talent Discovery</a></li>
+      <li><a href="/principal.html" class="active">🏫 Principal Desk</a></li>
+      <li><a href="/organiser.html">🎯 State Organiser</a></li>
+    </ul>
+    <div id="navUser" class="nav-user"></div>
+  </nav>
+
+  <main class="container">
+    <div class="page-header">
+      <div class="page-title">
+        <h2>School Principal Administration</h2>
+        <p>Approve pending physical education teachers, verify student trial videos, and raise inquiry tickets.</p>
+      </div>
+      <div>
+        <button class="btn btn-primary btn-sm" onclick="openTicketModal()">🎫 Raise Support Ticket</button>
+      </div>
+    </div>
+
+    <!-- Tab Buttons -->
+    <div style="display: flex; gap: 0.5rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem;">
+      <button id="tabTeachersBtn" class="btn btn-primary btn-sm" onclick="showTab('teachers')">👥 Teacher Approvals (<span id="pendingCount">0</span> Pending)</button>
+      <button id="tabUploadsBtn" class="btn btn-outline btn-sm" onclick="showTab('uploads')">📹 Video Performance Review</button>
+      <button id="tabTicketsBtn" class="btn btn-outline btn-sm" onclick="showTab('tickets')">🎫 Support Tickets</button>
+    </div>
+
+    <!-- Tab 1: Teachers Approval Queue -->
+    <div id="tabTeachers" class="card">
+      <div class="card-title">👥 School Physical Education Teachers & Approval Queue</div>
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Teacher Name</th>
+              <th>Email</th>
+              <th>School</th>
+              <th>Status</th>
+              <th>Registered Date</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="teachersTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Tab 2: Video Performance Review (Aditya's Gold/Silver Badge Assignment) -->
+    <div id="tabUploads" class="card" style="display: none;">
+      <div class="card-title">📹 Video Review & Stage 2 Manual Verification</div>
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
+        Review athlete recordings against the 6 integrity checks (Face visibility, measurement clarity, unedited footage, standard equipment, guardian consent, age).
+        Badge label applied: <em>"Verified manually - automated in Stage 2"</em>.
+      </p>
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Athlete</th>
+              <th>Sport</th>
+              <th>Score</th>
+              <th>Teacher</th>
+              <th>Date</th>
+              <th>Current Badge</th>
+              <th>Assign Verification Badge</th>
+            </tr>
+          </thead>
+          <tbody id="uploadsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Tab 3: Tickets -->
+    <div id="tabTickets" class="card" style="display: none;">
+      <div class="card-title">🎫 School Inquiries & Support Tickets</div>
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Ticket ID</th>
+              <th>Subject</th>
+              <th>Description</th>
+              <th>Status</th>
+              <th>Date Raised</th>
+            </tr>
+          </thead>
+          <tbody id="ticketsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- Raise Ticket Modal -->
+  <div id="ticketModal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Raise Support / Equipment Ticket</h3>
+        <button class="modal-close" onclick="closeTicketModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="ticketForm">
+          <div class="form-group">
+            <label for="ticketSubject">Subject *</label>
+            <input type="text" id="ticketSubject" class="form-control" placeholder="e.g. Request for timing laser gates / Archery target sheets" required>
+          </div>
+          <div class="form-group">
+            <label for="ticketDesc">Description & Requirement *</label>
+            <textarea id="ticketDesc" rows="4" class="form-control" placeholder="Explain the requirement for Stage 2 rural trials..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Ticket to Selection Board</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Pratibha Khoj &bull; Smart India Hackathon 2026 &bull; Rural Sports Talent Discovery Platform</p>
+  </footer>
+
+  <script src="/js/app.js"></script>
+  <script>
+    function showTab(tabName) {
+      ['teachers', 'uploads', 'tickets'].forEach(t => {
+        document.getElementById(`tab${t.charAt(0).toUpperCase() + t.slice(1)}`).style.display = (t === tabName) ? 'block' : 'none';
+        const btn = document.getElementById(`tab${t.charAt(0).toUpperCase() + t.slice(1)}Btn`);
+        btn.className = `btn btn-sm ${t === tabName ? 'btn-primary' : 'btn-outline'}`;
+      });
+      if (tabName === 'teachers') loadTeachers();
+      if (tabName === 'uploads') loadUploads();
+      if (tabName === 'tickets') loadTickets();
+    }
+
+    async function loadTeachers() {
+      try {
+        const res = await fetch('/api/principal/teachers');
+        const teachers = await res.json();
+        const pending = teachers.filter(t => t.status === 'pending');
+        document.getElementById('pendingCount').textContent = pending.length;
+
+        const body = document.getElementById('teachersTableBody');
+        if (teachers.length === 0) {
+          body.innerHTML = `<tr><td colspan="6" style="text-align:center;">No teachers registered yet.</td></tr>`;
+          return;
+        }
+
+        body.innerHTML = teachers.map(t => `
+          <tr>
+            <td><strong>${t.name}</strong></td>
+            <td>${t.email}</td>
+            <td>${t.school_name}</td>
+            <td>
+              <span class="badge ${t.status === 'approved' ? 'badge-gold' : (t.status === 'pending' ? 'badge-review' : 'badge-unverified')}">
+                ${t.status.toUpperCase()}
+              </span>
+            </td>
+            <td>${App.formatDate(t.created_at)}</td>
+            <td>
+              ${t.status === 'pending' ? `
+                <button class="btn btn-success btn-sm" onclick="approveTeacher(${t.id})">✓ Approve</button>
+                <button class="btn btn-outline btn-sm" onclick="rejectTeacher(${t.id})" style="color:#dc2626;">✕ Reject</button>
+              ` : `
+                <span style="font-size:0.8rem; color:var(--text-muted);">Active Teacher</span>
+              `}
+            </td>
+          </tr>
+        `).join('');
+      } catch (err) {
+        App.toast('Error loading teachers: ' + err.message, 'error');
+      }
+    }
+
+    async function approveTeacher(id) {
+      try {
+        const res = await fetch(`/api/principal/teachers/${id}/approve`, { method: 'POST' });
+        const data = await res.json();
+        App.toast(data.message || 'Teacher approved!', 'success');
+        loadTeachers();
+      } catch (err) {
+        App.toast(err.message, 'error');
+      }
+    }
+
+    async function rejectTeacher(id) {
+      try {
+        const res = await fetch(`/api/principal/teachers/${id}/reject`, { method: 'POST' });
+        const data = await res.json();
+        App.toast(data.message || 'Teacher rejected.', 'info');
+        loadTeachers();
+      } catch (err) {
+        App.toast(err.message, 'error');
+      }
+    }
+
+    async function loadUploads() {
+      try {
+        const res = await fetch('/api/principal/uploads');
+        const uploads = await res.json();
+        const body = document.getElementById('uploadsTableBody');
+
+        if (uploads.length === 0) {
+          body.innerHTML = `<tr><td colspan="7" style="text-align:center;">No uploads found.</td></tr>`;
+          return;
+        }
+
+        body.innerHTML = uploads.map(u => `
+          <tr>
+            <td><strong>${u.student_name}</strong> (${u.age}y, ${u.gender})</td>
+            <td><span class="badge" style="background:#e0f2fe; color:#0369a1;">${u.sport}</span></td>
+            <td><strong style="color:var(--accent-green);">${u.score_label || u.score}</strong></td>
+            <td>${u.teacher_name || 'PE Teacher'}</td>
+            <td>${App.formatDate(u.date_uploaded)}</td>
+            <td>${App.renderBadge(u.verification_badge)}</td>
+            <td>
+              <div style="display:flex; gap: 0.3rem;">
+                <button class="btn btn-sm" style="background:var(--gold-bg); color:var(--gold); border:1px solid #fde047;" onclick="reviewVideo(${u.video_id}, 'Gold')">🥇 Gold</button>
+                <button class="btn btn-sm" style="background:var(--silver-bg); color:var(--silver); border:1px solid #cbd5e1;" onclick="reviewVideo(${u.video_id}, 'Silver')">🥈 Silver</button>
+                <button class="btn btn-sm" style="background:var(--needs-review-bg); color:var(--needs-review); border:1px solid #fca5a5;" onclick="reviewVideo(${u.video_id}, 'Needs review')">🔍 Review</button>
+              </div>
+            </td>
+          </tr>
+        `).join('');
+      } catch (err) {
+        App.toast('Error loading uploads: ' + err.message, 'error');
+      }
+    }
+
+    async function reviewVideo(videoId, badge) {
+      try {
+        const res = await fetch(`/api/videos/${videoId}/review`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            badge: badge,
+            notes: 'Verified manually - automated in Stage 2'
+          })
+        });
+        const data = await res.json();
+        App.toast(data.message || `Badge set to ${badge}`, 'success');
+        loadUploads();
+      } catch (err) {
+        App.toast(err.message, 'error');
+      }
+    }
+
+    async function loadTickets() {
+      try {
+        const res = await fetch('/api/tickets');
+        const tickets = await res.json();
+        const body = document.getElementById('ticketsTableBody');
+
+        if (tickets.length === 0) {
+          body.innerHTML = `<tr><td colspan="5" style="text-align:center;">No tickets raised yet.</td></tr>`;
+          return;
+        }
+
+        body.innerHTML = tickets.map(t => `
+          <tr>
+            <td><strong>#TK-${t.id}</strong></td>
+            <td><strong>${t.subject}</strong></td>
+            <td>${t.description}</td>
+            <td><span class="badge badge-gold">${t.status}</span></td>
+            <td>${App.formatDate(t.created_at)}</td>
+          </tr>
+        `).join('');
+      } catch (err) {
+        App.toast('Error loading tickets: ' + err.message, 'error');
+      }
+    }
+
+    function openTicketModal() {
+      document.getElementById('ticketModal').classList.add('active');
+    }
+
+    function closeTicketModal() {
+      document.getElementById('ticketModal').classList.remove('active');
+    }
+
+    document.getElementById('ticketForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const subject = document.getElementById('ticketSubject').value;
+      const description = document.getElementById('ticketDesc').value;
+
+      try {
+        const res = await fetch('/api/tickets', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ subject, description })
+        });
+        const data = await res.json();
+        App.toast(data.message || 'Ticket raised successfully!', 'success');
+        closeTicketModal();
+        showTab('tickets');
+      } catch (err) {
+        App.toast(err.message, 'error');
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadTeachers();
+    });
+  </script>
+</body>
+</html>

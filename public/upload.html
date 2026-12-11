@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Upload - Pratibha Khoj</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/" class="brand">
+      <div class="brand-icon">🏹</div>
+      <div class="brand-text">
+        <h1>Pratibha Khoj <span class="tag">Teacher Upload</span></h1>
+        <div class="brand-sub">Record & Submit Student Athlete Performance</div>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/">🏠 Home</a></li>
+      <li><a href="/upload.html" class="active">📤 Teacher Upload</a></li>
+      <li><a href="/discover.html">🔍 Talent Discovery</a></li>
+      <li><a href="/principal.html">🏫 Principal Desk</a></li>
+    </ul>
+    <div id="navUser" class="nav-user"></div>
+  </nav>
+
+  <main class="container" style="max-width: 800px;">
+    <div class="page-header">
+      <div class="page-title">
+        <h2>Teacher Upload Portal</h2>
+        <p>Record athletic trials using phone camera, capture student biometrics, and submit for verification.</p>
+      </div>
+      <a href="/discover.html" class="btn btn-outline btn-sm">🔍 View Talent Radar</a>
+    </div>
+
+    <div class="card">
+      <form id="uploadForm">
+        <!-- 1. Video Capture (Sonit's Mobile Camera Input) -->
+        <div class="card-title">📹 1. Athlete Performance Video</div>
+        <div class="form-group">
+          <label for="videoInput">Upload or Capture Video Clip *</label>
+          <input type="file" id="videoInput" name="video" accept="video/*" capture="environment" class="form-control" required>
+          <div class="form-hint">📱 On mobile devices, this directly opens the camera to record the trial live.</div>
+        </div>
+
+        <div id="videoPreviewBox" style="display: none; margin-bottom: 1.5rem;">
+          <label style="font-size: 0.85rem; font-weight: 600;">Video Preview:</label>
+          <div class="video-container" style="height: 220px; margin-top: 0.4rem;">
+            <video id="previewPlayer" controls></video>
+          </div>
+        </div>
+
+        <hr style="border: none; border-top: 1px solid var(--border); margin: 1.5rem 0;">
+
+        <!-- 2. Student Details -->
+        <div class="card-title">👤 2. Student Details</div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="studentName">Student Full Name *</label>
+            <input type="text" id="studentName" name="name" class="form-control" placeholder="e.g. Ramesh Gond" required>
+          </div>
+          <div class="form-group">
+            <label for="studentAge">Age (Years) *</label>
+            <input type="number" id="studentAge" name="age" min="8" max="21" class="form-control" placeholder="e.g. 15" required>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="form-group">
+            <label for="studentGender">Gender *</label>
+            <select id="studentGender" name="gender" class="form-control" required>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="studentHeight">Height (cm)</label>
+            <input type="number" step="0.5" id="studentHeight" name="height_cm" class="form-control" placeholder="e.g. 165">
+          </div>
+          <div class="form-group">
+            <label for="studentWeight">Weight (kg)</label>
+            <input type="number" step="0.5" id="studentWeight" name="weight_kg" class="form-control" placeholder="e.g. 54">
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="schoolSelect">School *</label>
+            <select id="schoolSelect" name="school_id" class="form-control" required>
+              <option value="1">Govt Higher Secondary School, Rampur</option>
+              <option value="2">Adarsh Balika Vidyalaya, Sonpur</option>
+              <option value="3">Vikas Model High School, Bilaspur</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="districtSelect">District *</label>
+            <select id="districtSelect" name="district" class="form-control" required>
+              <option value="Jabalpur">Jabalpur</option>
+              <option value="Chhindwara">Chhindwara</option>
+              <option value="Hoshangabad">Hoshangabad</option>
+            </select>
+          </div>
+        </div>
+
+        <hr style="border: none; border-top: 1px solid var(--border); margin: 1.5rem 0;">
+
+        <!-- 3. Sport & Performance Score (Sonit's Fixed Dropdown & Stage 1 Label) -->
+        <div class="card-title">⚡ 3. Sport & Score Details</div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="sportSelect">Sport (Fixed Selection) *</label>
+            <select id="sportSelect" name="sport" class="form-control" required>
+              <option value="100m Sprint">100m Sprint (Seconds)</option>
+              <option value="Long Jump">Long Jump (Meters)</option>
+              <option value="High Jump">High Jump (Meters)</option>
+              <option value="Football Dribble">Football Dribble & Agility (Points 1-100)</option>
+              <option value="Kabaddi Agility">Kabaddi Agility & Raid Test (Points 1-100)</option>
+              <option value="Kho-Kho Speed">Kho-Kho Speed & Pole Dive (Points 1-100)</option>
+              <option value="Archery Accuracy">Archery Target Accuracy (Points 1-100)</option>
+              <option value="Shot Put">Shot Put Distance (Meters)</option>
+            </select>
+            <div class="form-hint">🔒 Fixed dropdown prevents filter breaks in talent discovery.</div>
+          </div>
+          
+          <div class="form-group">
+            <label for="scoreInput" style="color: var(--accent-saffron); font-weight: 700;">
+              Recorded score (manual entry - Stage 1) *
+            </label>
+            <input type="number" step="0.01" id="scoreInput" name="score" class="form-control" placeholder="e.g. 11.4 or 6.25 or 92" required>
+            <div id="scoreMetricHint" class="form-hint">Enter time in seconds (e.g. 11.2)</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="dateRecorded">Date Recorded *</label>
+            <input type="date" id="dateRecorded" name="date_recorded" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="scoreLabel">Custom Performance Label (Optional)</label>
+            <input type="text" id="scoreLabel" name="score_label" class="form-control" placeholder="e.g. 11.4s (100m Sprint - Track 1)">
+          </div>
+        </div>
+
+        <!-- 4. Mandatory Guardian Consent Hard Block (SIH Requirement) -->
+        <div class="consent-box">
+          <input type="checkbox" id="guardianConsent" name="guardian_consent" value="true" required>
+          <div>
+            <label for="guardianConsent">
+              I confirm that the student's parent/legal guardian has granted full consent to record and upload this athletic trial video.
+            </label>
+            <div class="consent-note">
+              ⚠️ <strong>Mandatory Safety Requirement:</strong> Submissions without guardian consent will be hard-blocked by the server.
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" id="submitBtn" class="btn btn-primary" style="width: 100%; font-size: 1.05rem; padding: 0.85rem;">
+          📤 Submit Athlete Performance Record
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    <p>Pratibha Khoj &bull; Smart India Hackathon 2026 &bull; Rural Sports Talent Discovery Platform</p>
+  </footer>
+
+  <script src="/js/app.js"></script>
+  <script>
+    // Set today as default date
+    document.getElementById('dateRecorded').value = new Date().toISOString().split('T')[0];
+
+    // Preview video
+    const videoInput = document.getElementById('videoInput');
+    const videoPreviewBox = document.getElementById('videoPreviewBox');
+    const previewPlayer = document.getElementById('previewPlayer');
+
+    videoInput.addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (file) {
+        const url = URL.createObjectURL(file);
+        previewPlayer.src = url;
+        videoPreviewBox.style.display = 'block';
+      }
+    });
+
+    // Sport hint updater
+    const sportSelect = document.getElementById('sportSelect');
+    const scoreMetricHint = document.getElementById('scoreMetricHint');
+    sportSelect.addEventListener('change', function() {
+      const val = this.value;
+      if (val === '100m Sprint') scoreMetricHint.textContent = 'Enter time in seconds (e.g. 11.2)';
+      else if (val === 'Long Jump' || val === 'High Jump' || val === 'Shot Put') scoreMetricHint.textContent = 'Enter distance/height in meters (e.g. 5.85)';
+      else scoreMetricHint.textContent = 'Enter agility/accuracy score out of 100 points (e.g. 92)';
+    });
+
+    // Form Submission
+    const uploadForm = document.getElementById('uploadForm');
+    const submitBtn = document.getElementById('submitBtn');
+
+    uploadForm.addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      const consentBox = document.getElementById('guardianConsent');
+      if (!consentBox.checked) {
+        App.toast('Guardian consent is mandatory. You cannot submit without consent.', 'error');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '⏳ Uploading Video & Recording Athlete Data...';
+
+      const formData = new FormData(uploadForm);
+      const user = App.getUser();
+      if (user) {
+        formData.append('teacher_id', user.id);
+      }
+
+      try {
+        const res = await fetch('/api/upload', {
+          method: 'POST',
+          body: formData
+        });
+
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.error || 'Upload failed');
+        }
+
+        App.toast('🎉 Talent video uploaded and athlete record created!', 'success');
+        setTimeout(() => {
+          window.location.href = '/discover.html';
+        }, 1200);
+      } catch (err) {
+        App.toast(err.message, 'error');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '📤 Submit Athlete Performance Record';
+      }
+    });
+  </script>
+</body>
+</html>

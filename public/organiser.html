@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>State Organiser & Talent Board - Pratibha Khoj</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/" class="brand">
+      <div class="brand-icon">🏹</div>
+      <div class="brand-text">
+        <h1>Pratibha Khoj <span class="tag">Organiser Board</span></h1>
+        <div class="brand-sub">State Level Talent Selection & Leaderboard</div>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/">🏠 Home</a></li>
+      <li><a href="/upload.html">📤 Teacher Upload</a></li>
+      <li><a href="/discover.html">🔍 Talent Discovery</a></li>
+      <li><a href="/principal.html">🏫 Principal Desk</a></li>
+      <li><a href="/organiser.html" class="active">🎯 State Organiser</a></li>
+    </ul>
+    <div id="navUser" class="nav-user"></div>
+  </nav>
+
+  <main class="container">
+    <div class="page-header">
+      <div class="page-title">
+        <h2>State Talent Selection Committee</h2>
+        <p>Master leaderboard of rural athletes across all schools, districts, and sport categories.</p>
+      </div>
+      <div>
+        <button class="btn btn-success btn-sm" onclick="exportCSV()">📥 Export Shortlist CSV</button>
+      </div>
+    </div>
+
+    <!-- Analytics Cards -->
+    <div class="grid-4" style="margin-bottom: 1.5rem;">
+      <div class="card" style="margin: 0; padding: 1.2rem; border-left: 4px solid var(--accent-saffron);">
+        <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 700;">TOTAL ATHLETES SEEDED</div>
+        <div style="font-size: 1.8rem; font-weight: 800; color: var(--primary);">25</div>
+        <div style="font-size: 0.75rem; color: var(--accent-green);">Across 3 Rural Districts</div>
+      </div>
+      <div class="card" style="margin: 0; padding: 1.2rem; border-left: 4px solid var(--gold);">
+        <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 700;">GOLD VERIFIED TALENTS</div>
+        <div style="font-size: 1.8rem; font-weight: 800; color: var(--gold);">14</div>
+        <div style="font-size: 0.75rem; color: var(--text-muted);">Stage 2 Trial Shortlist</div>
+      </div>
+      <div class="card" style="margin: 0; padding: 1.2rem; border-left: 4px solid var(--accent-blue);">
+        <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 700;">PARTICIPATING SCHOOLS</div>
+        <div style="font-size: 1.8rem; font-weight: 800; color: var(--primary);">3</div>
+        <div style="font-size: 0.75rem; color: var(--text-muted);">Jabalpur, Chhindwara, Hoshangabad</div>
+      </div>
+      <div class="card" style="margin: 0; padding: 1.2rem; border-left: 4px solid var(--accent-green);">
+        <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 700;">GIRLS REPRESENTATION</div>
+        <div style="font-size: 1.8rem; font-weight: 800; color: var(--accent-green);">48%</div>
+        <div style="font-size: 0.75rem; color: var(--accent-green);">12 Female Athletes</div>
+      </div>
+    </div>
+
+    <!-- Master Leaderboard Card -->
+    <div class="card">
+      <div class="card-title">🏆 State-Wide Talent Leaderboard</div>
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Athlete Name</th>
+              <th>Sport</th>
+              <th>Score</th>
+              <th>Age & Gender</th>
+              <th>School</th>
+              <th>District</th>
+              <th>Verification</th>
+              <th>Video</th>
+            </tr>
+          </thead>
+          <tbody id="masterTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>Pratibha Khoj &bull; Smart India Hackathon 2026 &bull; Rural Sports Talent Discovery Platform</p>
+  </footer>
+
+  <script src="/js/app.js"></script>
+  <script>
+    let allAthletes = [];
+
+    async function loadMasterBoard() {
+      try {
+        const res = await fetch('/api/students?sort=score_desc');
+        const data = await res.json();
+        allAthletes = data.students || [];
+
+        const body = document.getElementById('masterTableBody');
+        body.innerHTML = allAthletes.map((a, idx) => `
+          <tr>
+            <td><strong>#${idx + 1}</strong></td>
+            <td><strong>${a.student_name}</strong></td>
+            <td><span class="badge" style="background:#e0f2fe; color:#0369a1;">${a.sport}</span></td>
+            <td><strong style="color:var(--accent-green); font-size:1rem;">${a.score_label || a.score}</strong></td>
+            <td>${a.age} yrs (${a.gender})</td>
+            <td>${a.school_name}</td>
+            <td>${a.district}</td>
+            <td>${App.renderBadge(a.verification_badge)}</td>
+            <td><a href="/discover.html" class="btn btn-outline btn-sm">Inspect</a></td>
+          </tr>
+        `).join('');
+      } catch (err) {
+        App.toast('Error loading master leaderboard: ' + err.message, 'error');
+      }
+    }
+
+    function exportCSV() {
+      if (allAthletes.length === 0) {
+        App.toast('No athletes to export', 'error');
+        return;
+      }
+
+      let csv = 'Rank,Athlete Name,Sport,Score,Age,Gender,Height_cm,Weight_kg,School,District,Verification_Badge\n';
+      allAthletes.forEach((a, idx) => {
+        csv += `"${idx + 1}","${a.student_name}","${a.sport}","${a.score_label || a.score}","${a.age}","${a.gender}","${a.height_cm}","${a.weight_kg}","${a.school_name}","${a.district}","${a.verification_badge}"\n`;
+      });
+
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'pratibha_khoj_talent_shortlist.csv';
+      a.click();
+      App.toast('Talent shortlist exported as CSV!', 'success');
+    }
+
+    document.addEventListener('DOMContentLoaded', loadMasterBoard);
+  </script>
+</body>
+</html>
